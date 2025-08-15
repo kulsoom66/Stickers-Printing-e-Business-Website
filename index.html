@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Haven - Custom and Pre-Made Stickers</title>
+    <!-- Use a simple, modern font that supports both Latin and Arabic scripts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base styles for both LTR and RTL */
+        body {
+            font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+            transition: all 0.3s ease-in-out;
+        }
+        .text-shadow-custom {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        /* Specific RTL adjustments for better layout, though Tailwind handles most cases */
+        [dir="rtl"] .md\:text-left {
+            text-align: right;
+        }
+        [dir="rtl"] .justify-start {
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation Bar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">Sticker Haven</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#pre-made" class="text-gray-600 hover:text-blue-500 transition-colors duration-300 font-medium" data-i18n="nav.pre_made">Pre-Made Stickers</a>
+                <a href="#custom-service" class="text-gray-600 hover:text-purple-500 transition-colors duration-300 font-medium" data-i18n="nav.custom_service">Custom Service</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium" data-i18n="nav.about">About</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium" data-i18n="nav.contact">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Language Switcher Button -->
+                <button id="lang-switcher" class="text-gray-600 hover:text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors duration-300 font-bold">
+                    العربية
+                </button>
+                <!-- Cart Icon -->
+                <button class="text-gray-600 hover:text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu (initially hidden) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg py-2 transition-all duration-300 ease-in-out">
+            <a href="#pre-made" class="block px-4 py-2 text-gray-600 hover:bg-gray-100" data-i18n="nav.pre_made">Pre-Made Stickers</a>
+            <a href="#custom-service" class="block px-4 py-2 text-gray-600 hover:bg-gray-100" data-i18n="nav.custom_service">Custom Service</a>
+            <a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-100" data-i18n="nav.about">About</a>
+            <a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-100" data-i18n="nav.contact">Contact</a>
+        </div>
+    </header>
+
+    <main class="space-y-20 py-10">
+
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-blue-100 to-purple-100 py-20 px-4">
+            <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0">
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight text-gray-900 text-shadow-custom" data-i18n="hero.title">
+                        Your Imagination, <br> Our Stickers.
+                    </h1>
+                    <p class="mt-4 text-lg md:text-xl text-gray-600" data-i18n="hero.subtitle">
+                        High-quality, custom and pre-made stickers for every occasion.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <a href="#pre-made" class="inline-block px-8 py-3 bg-blue-500 text-white font-semibold rounded-full shadow-lg hover:bg-blue-600 transition-colors duration-300 transform hover:scale-105" data-i18n="hero.shop_button">Shop Pre-Made</a>
+                        <a href="#custom-service" class="inline-block px-8 py-3 bg-white text-gray-800 font-semibold rounded-full shadow-lg border-2 border-gray-200 hover:bg-gray-100 transition-colors duration-300 transform hover:scale-105" data-i18n="hero.custom_button">Request Custom</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://placehold.co/500x300/a855f7/ffffff?text=Awesome+Stickers" alt="Hero sticker showcase" class="rounded-3xl shadow-xl transform hover:rotate-3 transition-transform duration-500 max-w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Made Stickers Section -->
+        <section id="pre-made" class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold text-gray-900" data-i18n="products.title">Pre-Made Stickers</h2>
+                <p class="text-lg text-gray-600 mt-2" data-i18n="products.subtitle">Discover our collection of unique, ready-to-ship designs.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Sticker Product Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Design+1" alt="Sticker design 1" class="w-full h-48 object-cover">
+                    <div class="p-5 text-center">
+                        <div class="flex items-center justify-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-900" data-i18n="product1.name">Vintage Flower</h3>
+                            <button class="ml-2 tts-button text-gray-400 hover:text-blue-500 transition-colors duration-300" data-i18n-name="product1.name" data-i18n-price="product1.price">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                    <path fill-rule="evenodd" d="M9.907 5.418A3.001 3.001 0 0 1 12 3a3.001 3.001 0 0 1 2.093 2.418c.243.078.487.16.732.244v2.096a.75.75 0 0 1-1.5 0V7.329A8.015 8.015 0 0 0 12 6a8.015 8.015 0 0 0-1.325.132v1.329a.75.75 0 0 1-1.5 0V5.662c.245-.084.49-.166.732-.244ZM12 8.25a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+                                    <path d="M7.488 2.092a3.001 3.001 0 0 1 2.023.633A6.702 6.702 0 0 1 12 3.75c.965 0 1.902.145 2.789.418a3.001 3.001 0 0 1 2.023-.633c1.691 0 3.125 1.154 3.371 2.704A4.493 4.493 0 0 0 20.25 10.5v.064c.582.077 1.127.234 1.62.454a.75.75 0 0 1 .43 1.355l-1.723.956c.112.44.204.896.272 1.363.033.227.05.457.05.69v.114a3 3 0 0 1-8.45 2.046l-1.393-.774a3.001 3.001 0 0 1-6.194 0l-1.393.774a3 3 0 0 1-8.45-2.046v-.114c0-.233.017-.463.05-.69.068-.467.16-.923.272-1.364L2.6 12.373a.75.75 0 0 1 .43-1.355c.493-.22 1.038-.377 1.62-.454V10.5a4.493 4.493 0 0 0 2.222-1.204c.246-1.55 1.68-2.704 3.37-2.704ZM12 18.75a5.25 5.25 0 0 0 3.69-1.536l-1.785-.992a1.5 1.5 0 0 1-1.996 0L8.31 17.214A5.25 5.25 0 0 0 12 18.75Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-500 mt-1" data-i18n="product1.price">$3.50</p>
+                        <button class="mt-4 w-full px-4 py-2 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors duration-300" data-i18n="products.add_to_cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Sticker Product Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/ef4444/ffffff?text=Design+2" alt="Sticker design 2" class="w-full h-48 object-cover">
+                    <div class="p-5 text-center">
+                        <div class="flex items-center justify-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-900" data-i18n="product2.name">Cosmic Cat</h3>
+                            <button class="ml-2 tts-button text-gray-400 hover:text-blue-500 transition-colors duration-300" data-i18n-name="product2.name" data-i18n-price="product2.price">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                    <path fill-rule="evenodd" d="M9.907 5.418A3.001 3.001 0 0 1 12 3a3.001 3.001 0 0 1 2.093 2.418c.243.078.487.16.732.244v2.096a.75.75 0 0 1-1.5 0V7.329A8.015 8.015 0 0 0 12 6a8.015 8.015 0 0 0-1.325.132v1.329a.75.75 0 0 1-1.5 0V5.662c.245-.084.49-.166.732-.244ZM12 8.25a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+                                    <path d="M7.488 2.092a3.001 3.001 0 0 1 2.023.633A6.702 6.702 0 0 1 12 3.75c.965 0 1.902.145 2.789.418a3.001 3.001 0 0 1 2.023-.633c1.691 0 3.125 1.154 3.371 2.704A4.493 4.493 0 0 0 20.25 10.5v.064c.582.077 1.127.234 1.62.454a.75.75 0 0 1 .43 1.355l-1.723.956c.112.44.204.896.272 1.363.033.227.05.457.05.69v.114a3 3 0 0 1-8.45 2.046l-1.393-.774a3.001 3.001 0 0 1-6.194 0l-1.393.774a3 3 0 0 1-8.45-2.046v-.114c0-.233.017-.463.05-.69.068-.467.16-.923.272-1.364L2.6 12.373a.75.75 0 0 1 .43-1.355c.493-.22 1.038-.377 1.62-.454V10.5a4.493 4.493 0 0 0 2.222-1.204c.246-1.55 1.68-2.704 3.37-2.704ZM12 18.75a5.25 5.25 0 0 0 3.69-1.536l-1.785-.992a1.5 1.5 0 0 1-1.996 0L8.31 17.214A5.25 5.25 0 0 0 12 18.75Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-500 mt-1" data-i18n="product2.price">$4.00</p>
+                        <button class="mt-4 w-full px-4 py-2 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors duration-300" data-i18n="products.add_to_cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Sticker Product Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Design+3" alt="Sticker design 3" class="w-full h-48 object-cover">
+                    <div class="p-5 text-center">
+                        <div class="flex items-center justify-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-900" data-i18n="product3.name">Green Forest</h3>
+                            <button class="ml-2 tts-button text-gray-400 hover:text-blue-500 transition-colors duration-300" data-i18n-name="product3.name" data-i18n-price="product3.price">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                    <path fill-rule="evenodd" d="M9.907 5.418A3.001 3.001 0 0 1 12 3a3.001 3.001 0 0 1 2.093 2.418c.243.078.487.16.732.244v2.096a.75.75 0 0 1-1.5 0V7.329A8.015 8.015 0 0 0 12 6a8.015 8.015 0 0 0-1.325.132v1.329a.75.75 0 0 1-1.5 0V5.662c.245-.084.49-.166.732-.244ZM12 8.25a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+                                    <path d="M7.488 2.092a3.001 3.001 0 0 1 2.023.633A6.702 6.702 0 0 1 12 3.75c.965 0 1.902.145 2.789.418a3.001 3.001 0 0 1 2.023-.633c1.691 0 3.125 1.154 3.371 2.704A4.493 4.493 0 0 0 20.25 10.5v.064c.582.077 1.127.234 1.62.454a.75.75 0 0 1 .43 1.355l-1.723.956c.112.44.204.896.272 1.363.033.227.05.457.05.69v.114a3 3 0 0 1-8.45 2.046l-1.393-.774a3.001 3.001 0 0 1-6.194 0l-1.393.774a3 3 0 0 1-8.45-2.046v-.114c0-.233.017-.463.05-.69.068-.467.16-.923.272-1.364L2.6 12.373a.75.75 0 0 1 .43-1.355c.493-.22 1.038-.377 1.62-.454V10.5a4.493 4.493 0 0 0 2.222-1.204c.246-1.55 1.68-2.704 3.37-2.704ZM12 18.75a5.25 5.25 0 0 0 3.69-1.536l-1.785-.992a1.5 1.5 0 0 1-1.996 0L8.31 17.214A5.25 5.25 0 0 0 12 18.75Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-500 mt-1" data-i18n="product3.price">$3.00</p>
+                        <button class="mt-4 w-full px-4 py-2 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors duration-300" data-i18n="products.add_to_cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Sticker Product Card 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/60a5fa/ffffff?text=Design+4" alt="Sticker design 4" class="w-full h-48 object-cover">
+                    <div class="p-5 text-center">
+                        <div class="flex items-center justify-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-900" data-i18n="product4.name">Minimalist Wave</h3>
+                            <button class="ml-2 tts-button text-gray-400 hover:text-blue-500 transition-colors duration-300" data-i18n-name="product4.name" data-i18n-price="product4.price">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                    <path fill-rule="evenodd" d="M9.907 5.418A3.001 3.001 0 0 1 12 3a3.001 3.001 0 0 1 2.093 2.418c.243.078.487.16.732.244v2.096a.75.75 0 0 1-1.5 0V7.329A8.015 8.015 0 0 0 12 6a8.015 8.015 0 0 0-1.325.132v1.329a.75.75 0 0 1-1.5 0V5.662c.245-.084.49-.166.732-.244ZM12 8.25a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+                                    <path d="M7.488 2.092a3.001 3.001 0 0 1 2.023.633A6.702 6.702 0 0 1 12 3.75c.965 0 1.902.145 2.789.418a3.001 3.001 0 0 1 2.023-.633c1.691 0 3.125 1.154 3.371 2.704A4.493 4.493 0 0 0 20.25 10.5v.064c.582.077 1.127.234 1.62.454a.75.75 0 0 1 .43 1.355l-1.723.956c.112.44.204.896.272 1.363.033.227.05.457.05.69v.114a3 3 0 0 1-8.45 2.046l-1.393-.774a3.001 3.001 0 0 1-6.194 0l-1.393.774a3 3 0 0 1-8.45-2.046v-.114c0-.233.017-.463.05-.69.068-.467.16-.923.272-1.364L2.6 12.373a.75.75 0 0 1 .43-1.355c.493-.22 1.038-.377 1.62-.454V10.5a4.493 4.493 0 0 0 2.222-1.204c.246-1.55 1.68-2.704 3.37-2.704ZM12 18.75a5.25 5.25 0 0 0 3.69-1.536l-1.785-.992a1.5 1.5 0 0 1-1.996 0L8.31 17.214A5.25 5.25 0 0 0 12 18.75Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-500 mt-1" data-i18n="product4.price">$3.50</p>
+                        <button class="mt-4 w-full px-4 py-2 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors duration-300" data-i18n="products.add_to_cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Sticker Service Section -->
+        <section id="custom-service" class="bg-gradient-to-tr from-purple-50 to-blue-50 py-20 px-4">
+            <div class="container mx-auto flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://placehold.co/600x400/8b5cf6/ffffff?text=Custom+Stickers" alt="Custom sticker service showcase" class="rounded-3xl shadow-xl max-w-full h-auto">
+                </div>
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-4xl font-bold text-gray-900" data-i18n="custom_service.title">Bring Your Ideas to Life</h2>
+                    <p class="mt-4 text-lg text-gray-600" data-i18n="custom_service.subtitle">
+                        Need something unique? Our custom printing service is perfect for businesses, events, or personal projects.
+                        Upload your design and get a quote for high-quality, custom stickers, labels, and more.
+                    </p>
+                    <form action="#" method="POST" class="mt-8 space-y-4">
+                        <div>
+                            <label for="name" class="sr-only" data-i18n="form.name_label">Your Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors duration-300" placeholder="Your Name" data-i18n-placeholder="form.name_placeholder">
+                        </div>
+                        <div>
+                            <label for="email" class="sr-only" data-i18n="form.email_label">Your Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors duration-300" placeholder="Your Email" data-i18n-placeholder="form.email_placeholder">
+                        </div>
+                        <div>
+                            <label for="details" class="sr-only" data-i18n="form.details_label">Project Details</label>
+                            <textarea id="details" name="details" rows="4" class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors duration-300" placeholder="Tell us about your project..." data-i18n-placeholder="form.details_placeholder"></textarea>
+                        </div>
+                        <!-- Gemini API-powered Idea Generator Button -->
+                        <div class="flex items-center space-x-2">
+                           <button type="button" id="generate-ideas-button" class="flex items-center justify-center w-full px-8 py-3 bg-purple-500 text-white font-semibold rounded-full shadow-lg hover:bg-purple-600 transition-colors duration-300 transform hover:scale-105">
+                                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" id="idea-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.965l1.071-1.074zm11.965 2.148A8.003 8.003 0 0020 12h-4a4.002 4.002 0 01-3.998 4L12 16v4c3.042 0 5.824-1.135 7.965-3l-1.074-1.071z"></path>
+                                </svg>
+                                <span id="generate-ideas-text" data-i18n="form.generate_ideas_button">✨ Generate Ideas</span>
+                            </button>
+                            <button type="submit" class="w-full px-8 py-3 bg-purple-500 text-white font-semibold rounded-full shadow-lg hover:bg-purple-600 transition-colors duration-300 transform hover:scale-105" data-i18n="form.submit_button">Request a Quote</button>
+                        </div>
+                    </form>
+                    <!-- Container for Gemini API generated ideas -->
+                    <div id="generated-ideas-container" class="mt-8 p-6 bg-white rounded-xl shadow-md border border-gray-200 hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="generated_ideas.title">Sticker Ideas for Your Project:</h3>
+                        <div id="generated-ideas-content" class="text-gray-700 space-y-2">
+                            <!-- Generated ideas will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-gray-300 py-10 px-4">
+            <div class="container mx-auto text-center">
+                <p data-i18n="footer.copyright">&copy; 2025 Sticker Haven. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300" data-i18n="footer.privacy">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300" data-i18n="footer.terms">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript for Mobile Menu, Language Toggle, and Gemini API Calls -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Logic
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Language Switcher Logic
+            const langSwitcher = document.getElementById('lang-switcher');
+            const html = document.documentElement;
+
+            // Define all text content in a single object for easy management
+            const translations = {
+                'en': {
+                    'nav.pre_made': 'Pre-Made Stickers',
+                    'nav.custom_service': 'Custom Service',
+                    'nav.about': 'About',
+                    'nav.contact': 'Contact',
+                    'hero.title': 'Your Imagination,<br>Our Stickers.',
+                    'hero.subtitle': 'High-quality, custom and pre-made stickers for every occasion.',
+                    'hero.shop_button': 'Shop Pre-Made',
+                    'hero.custom_button': 'Request Custom',
+                    'products.title': 'Pre-Made Stickers',
+                    'products.subtitle': 'Discover our collection of unique, ready-to-ship designs.',
+                    'product1.name': 'Vintage Flower',
+                    'product1.price': '$3.50',
+                    'product2.name': 'Cosmic Cat',
+                    'product2.price': '$4.00',
+                    'product3.name': 'Green Forest',
+                    'product3.price': '$3.00',
+                    'product4.name': 'Minimalist Wave',
+                    'product4.price': '$3.50',
+                    'products.add_to_cart': 'Add to Cart',
+                    'custom_service.title': 'Bring Your Ideas to Life',
+                    'custom_service.subtitle': 'Need something unique? Our custom printing service is perfect for businesses, events, or personal projects. Upload your design and get a quote for high-quality, custom stickers, labels, and more.',
+                    'form.name_label': 'Your Name',
+                    'form.name_placeholder': 'Your Name',
+                    'form.email_label': 'Your Email',
+                    'form.email_placeholder': 'Your Email',
+                    'form.details_label': 'Project Details',
+                    'form.details_placeholder': 'Tell us about your project...',
+                    'form.submit_button': 'Request a Quote',
+                    'form.generate_ideas_button': '✨ Generate Ideas',
+                    'generated_ideas.title': 'Sticker Ideas for Your Project:',
+                    'footer.copyright': '&copy; 2025 Sticker Haven. All rights reserved.',
+                    'footer.privacy': 'Privacy Policy',
+                    'footer.terms': 'Terms of Service',
+                    'message.loading': 'Generating ideas...',
+                    'message.tts_loading': 'Playing audio...',
+                    'message.error': 'An error occurred. Please try again.',
+                },
+                'ar': {
+                    'nav.pre_made': 'ملصقات جاهزة',
+                    'nav.custom_service': 'خدمة مخصصة',
+                    'nav.about': 'حول',
+                    'nav.contact': 'اتصل بنا',
+                    'hero.title': 'خيالك، <br> ملصقاتنا.',
+                    'hero.subtitle': 'ملصقات عالية الجودة، مخصصة وجاهزة لكل المناسبات.',
+                    'hero.shop_button': 'تسوق الملصقات الجاهزة',
+                    'hero.custom_button': 'اطلب خدمة مخصصة',
+                    'products.title': 'ملصقات جاهزة',
+                    'products.subtitle': 'اكتشف مجموعتنا الفريدة من التصميمات الجاهزة للشحن.',
+                    'product1.name': 'زهرة عتيقة',
+                    'product1.price': '3.50 ر.ع.',
+                    'product2.name': 'قطة كونية',
+                    'product2.price': '4.00 ر.ع.',
+                    'product3.name': 'غابة خضراء',
+                    'product3.price': '3.00 ر.ع.',
+                    'product4.name': 'موجة بسيطة',
+                    'product4.price': '3.50 ر.ع.',
+                    'products.add_to_cart': 'أضف إلى السلة',
+                    'custom_service.title': 'اجعل أفكارك حقيقة',
+                    'custom_service.subtitle': 'هل تحتاج إلى شيء فريد؟ خدمة الطباعة المخصصة لدينا مثالية للشركات والمناسبات أو المشاريع الشخصية. قم بتحميل تصميمك واحصل على عرض سعر لملصقات وعلامات مخصصة عالية الجودة والمزيد.',
+                    'form.name_label': 'اسمك',
+                    'form.name_placeholder': 'اسمك',
+                    'form.email_label': 'بريدك الإلكتروني',
+                    'form.email_placeholder': 'بريدك الإلكتروني',
+                    'form.details_label': 'تفاصيل المشروع',
+                    'form.details_placeholder': 'أخبرنا عن مشروعك...',
+                    'form.submit_button': 'اطلب عرض سعر',
+                    'form.generate_ideas_button': '✨ توليد أفكار',
+                    'generated_ideas.title': 'أفكار ملصقات لمشروعك:',
+                    'footer.copyright': '© 2025 ستيكر هافن. جميع الحقوق محفوظة.',
+                    'footer.privacy': 'سياسة الخصوصية',
+                    'footer.terms': 'شروط الخدمة',
+                    'message.loading': 'جاري توليد الأفكار...',
+                    'message.tts_loading': 'جاري تشغيل الصوت...',
+                    'message.error': 'حدث خطأ. يرجى المحاولة مرة أخرى.',
+                }
+            };
+
+            // Function to update the page content
+            function updateContent(lang) {
+                html.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+                html.lang = lang;
+
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (translations[lang][key]) {
+                        element.innerHTML = translations[lang][key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                    const key = element.getAttribute('data-i18n-placeholder');
+                    if (translations[lang][key]) {
+                        element.placeholder = translations[lang][key];
+                    }
+                });
+
+                langSwitcher.textContent = (lang === 'en') ? 'العربية' : 'English';
+            }
+
+            // Set initial content to English
+            updateContent('en');
+
+            // Add event listener to the language switcher button
+            langSwitcher.addEventListener('click', () => {
+                const currentLang = html.getAttribute('lang');
+                const newLang = (currentLang === 'en') ? 'ar' : 'en';
+                updateContent(newLang);
+            });
+            
+            // =========================================================
+            // Gemini API Integration - Idea Generator
+            // =========================================================
+            const generateIdeasButton = document.getElementById('generate-ideas-button');
+            const projectDetailsTextarea = document.getElementById('details');
+            const generatedIdeasContainer = document.getElementById('generated-ideas-container');
+            const generatedIdeasContent = document.getElementById('generated-ideas-content');
+            const ideaSpinner = document.getElementById('idea-spinner');
+            const generateIdeasText = document.getElementById('generate-ideas-text');
+            
+            // Function to handle exponential backoff for API calls
+            async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (retries > 0 && error.message.includes('429')) { // Handle rate limiting
+                        console.log(`Retrying in ${delay}ms...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                    }
+                    throw error;
+                }
+            }
+
+            generateIdeasButton.addEventListener('click', async () => {
+                const userPrompt = projectDetailsTextarea.value.trim();
+                if (userPrompt === '') {
+                    // Show a message to the user to enter some text
+                    projectDetailsTextarea.placeholder = "Please enter some details first!";
+                    projectDetailsTextarea.focus();
+                    return;
+                }
+
+                // Show loading state
+                ideaSpinner.classList.remove('hidden');
+                generateIdeasText.textContent = translations[html.lang]['message.loading'];
+                generateIdeasButton.disabled = true;
+                generatedIdeasContainer.classList.add('hidden');
+
+                try {
+                    const prompt = `You are a creative sticker designer. Based on the following project description, generate 3 unique and creative sticker design ideas. Provide a short description for each idea. The output should be a plain text list.
+                    Project Description: "${userPrompt}"`;
+                    
+                    const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                    const payload = { contents: chatHistory };
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                    const response = await fetchWithBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const generatedText = result.candidates[0].content.parts[0].text;
+                    
+                    // Format and display the generated text
+                    generatedIdeasContent.innerHTML = generatedText.split('\n').map(item => `<p>${item}</p>`).join('');
+                    generatedIdeasContainer.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error('Gemini API Error:', error);
+                    generatedIdeasContent.innerHTML = `<p class="text-red-500">${translations[html.lang]['message.error']}</p>`;
+                    generatedIdeasContainer.classList.remove('hidden');
+                } finally {
+                    // Reset loading state
+                    ideaSpinner.classList.add('hidden');
+                    generateIdeasText.textContent = translations[html.lang]['form.generate_ideas_button'];
+                    generateIdeasButton.disabled = false;
+                }
+            });
+
+            // =========================================================
+            // Gemini API Integration - Text-to-Speech
+            // =========================================================
+            const ttsButtons = document.querySelectorAll('.tts-button');
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            // Helper function to convert base64 to ArrayBuffer
+            function base64ToArrayBuffer(base64) {
+                const binaryString = window.atob(base64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                return bytes.buffer;
+            }
+
+            // Helper function to convert PCM audio to WAV format
+            function pcmToWav(pcmData, sampleRate) {
+                const numChannels = 1;
+                const bytesPerSample = 2; // 16-bit PCM
+                const blockAlign = numChannels * bytesPerSample;
+                const byteRate = sampleRate * blockAlign;
+
+                const buffer = new ArrayBuffer(44 + pcmData.byteLength);
+                const view = new DataView(buffer);
+
+                // RIFF header
+                view.setUint32(0, 0x52494646, false); // "RIFF"
+                view.setUint32(4, 36 + pcmData.byteLength, true); // file length - 8
+                view.setUint32(8, 0x57415645, false); // "WAVE"
+
+                // FMT sub-chunk
+                view.setUint32(12, 0x666d7420, false); // "fmt "
+                view.setUint32(16, 16, true); // sub-chunk size
+                view.setUint16(20, 1, true); // audio format (1 = PCM)
+                view.setUint16(22, numChannels, true); // num channels
+                view.setUint32(24, sampleRate, true); // sample rate
+                view.setUint32(28, byteRate, true); // byte rate
+                view.setUint16(32, blockAlign, true); // block align
+                view.setUint16(34, 16, true); // bits per sample
+
+                // DATA sub-chunk
+                view.setUint32(36, 0x64617461, false); // "data"
+                view.setUint32(40, pcmData.byteLength, true); // data length
+
+                // Write the PCM data
+                const pcmBytes = new Uint8Array(buffer, 44);
+                const pcmSource = new Uint8Array(pcmData);
+                pcmBytes.set(pcmSource);
+
+                return new Blob([buffer], { type: 'audio/wav' });
+            }
+
+            ttsButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    const productName = translations[html.lang][button.getAttribute('data-i18n-name')];
+                    const productPrice = translations[html.lang][button.getAttribute('data-i18n-price')];
+                    
+                    if (!productName || !productPrice) {
+                        console.error('Missing product data for TTS.');
+                        return;
+                    }
+
+                    const promptText = `Product: ${productName}. Price: ${productPrice}.`;
+                    const payload = {
+                        contents: [{
+                            parts: [{ text: promptText }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Kore" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    };
+
+                    // Change button appearance to show loading state
+                    const originalContent = button.innerHTML;
+                    button.innerHTML = `<span class="animate-pulse">${translations[html.lang]['message.tts_loading']}</span>`;
+                    button.disabled = true;
+
+                    try {
+                        const apiKey = ""; // Leave as-is
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                        const response = await fetchWithBackoff(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const result = await response.json();
+                        const part = result?.candidates?.[0]?.content?.parts?.[0];
+                        const audioData = part?.inlineData?.data;
+                        const mimeType = part?.inlineData?.mimeType;
+
+                        if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                            const pcmData = base64ToArrayBuffer(audioData);
+                            // The API returns signed PCM16 audio data at a sample rate specified in the mimeType.
+                            const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                            const pcm16 = new Int16Array(pcmData);
+                            const wavBlob = pcmToWav(pcm16.buffer, sampleRate);
+                            const audioUrl = URL.createObjectURL(wavBlob);
+                            
+                            const audio = new Audio(audioUrl);
+                            audio.play();
+
+                            audio.onended = () => {
+                                button.innerHTML = originalContent;
+                                button.disabled = false;
+                                URL.revokeObjectURL(audioUrl);
+                            };
+                            audio.onerror = () => {
+                                console.error('Audio playback error.');
+                                button.innerHTML = originalContent;
+                                button.disabled = false;
+                                URL.revokeObjectURL(audioUrl);
+                            };
+
+                        } else {
+                            throw new Error('Invalid audio data received from API.');
+                        }
+                    } catch (error) {
+                        console.error('TTS API Error:', error);
+                        button.innerHTML = originalContent;
+                        button.disabled = false;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
